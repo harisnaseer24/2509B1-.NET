@@ -50,7 +50,7 @@
             <p class="login-subtitle">Please sign in to access your dashboard</p>
 
             <!-- Login Form -->
-            <form action="index.html" method="GET" id="loginForm" class="needs-validation" novalidate>
+            <form asp-action="Login" method="POST" id="loginForm" class="needs-validation" novalidate>
 
 
                 <!-- Email Input Group -->
@@ -85,7 +85,7 @@
 
                 <!-- Submit Button -->
                 <button type="submit" class="btn-login" id="btn-submit">
-                    <span>Sign In to Dashboard</span>
+                    <span>Login</span>
                     <i class="bi bi-arrow-right"></i>
                 </button>
 

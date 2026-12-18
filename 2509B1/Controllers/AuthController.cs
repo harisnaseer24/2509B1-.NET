@@ -16,12 +16,14 @@ namespace _2509B1.Controllers
         {
             this.db = _db;
         }
+
+        [HttpGet] // to display signup form
         public IActionResult Signup()
         {
             return View();
         }
 
-        [HttpPost]
+        [HttpPost] // to process form data and add user
         public IActionResult Signup(User user)
         {
 
@@ -46,9 +48,40 @@ namespace _2509B1.Controllers
 
            
         }
+
+        [HttpGet] // to display login form
+
         public IActionResult Login()
         {
             return View();
+        }
+
+        [HttpPost] // to process form data and authenticate use
+        public IActionResult Login(User user)
+        {
+            var checkUser = db.Users.FirstOrDefault(u => u.Email == user.Email);
+            if (checkUser == null)
+            {
+                ViewBag.msg = "Account does not exist";
+                return RedirectToAction("Signup");
+            }
+            else
+            {
+                var hasher = new PasswordHasher<string>();
+                //                                           haris@gmail.com     djfjdfhdjh334343423434#$#$ , 123
+                var checkPassword = hasher.VerifyHashedPassword(user.Email, checkUser.Password  ,user.Password);
+                if (checkPassword == PasswordVerificationResult.Success)
+                {
+                    ViewBag.msg = "Login Success";
+                    return RedirectToAction("Index","Home");
+                }
+                else
+                {
+                    ViewBag.msg = "Invalid Credentials";
+                    return View();
+                }
+
+            }
         }
     }
 }
